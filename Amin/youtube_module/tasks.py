@@ -1,4 +1,7 @@
-from celery import shared_task
+import hashlib
+import uuid as UUID
+
+from celery import shared_task, uuid
 from pathlib import Path
 import os
 
@@ -76,8 +79,8 @@ def run_youtube_search(self, auth_hash, search_query):
 
     api_results = search_client.search(search_input)
 
-    search_hash = f"{auth_hash}_{search_query}"
-
+    search_hash = f"{str(UUID.uuid4())}_{search_query}"
+    
     search = SearchModel.objects.create(
         search_hash=search_hash,
         query=search_query
